@@ -1,0 +1,31 @@
+{
+  "title": "A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Acyclic Network",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-26",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "description": "<p>Two independent unicast pairs suffice to separate the closed zero-error and vanishing-average-error capacity regions of a noiseless directed acyclic network. In a network with 76 vertices and 160 edges, both sources can transmit 168 bits per use with vanishing joint average error. Every zero-error block code has sum rate at most 336 − 1/26 bits per use, even with arbitrary nonlinear relay functions. A single unicast pair has equal capacities by max-flow min-cut, so the number of pairs is minimal.</p>\n<p>The converse bounds the information delivered to the two sinks through a common word and lifts couplings of source projections to the full messages. A code over the field of eight elements recovers missing slopes using a binary syndrome. Adding one edge of any positive capacity restores the corner (168, 168) in the zero-error closure. Nine bits per sufficiently long block on that edge suffice.</p>",
+  "keywords": [
+    "network coding",
+    "two-unicast networks",
+    "zero-error capacity",
+    "vanishing average error",
+    "edge removal",
+    "conditional information inequalities"
+  ],
+  "language": "eng",
+  "access_right": "open",
+  "license": "mit"
+}
