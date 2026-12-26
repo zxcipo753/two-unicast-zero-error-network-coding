@@ -61,3 +61,8 @@ SOURCE_DATE_EPOCH=1798243200 tectonic --keep-logs --outdir build main.tex
 ```
 
 The result is `build/main.pdf`. A different engine or TeX bundle may produce different PDF bytes.
+
+
+## Lean 4 Formalization Archive (`v1.1.0`)
+
+The verified Lean 4 companion archive `TwoUnicastZeroError_L81_4K_verified.tar.gz` proves every clause of Theorem 1, the zero-error sum-capacity jump under edge deletion, and the minimality of two unicast pairs (`paper_complete = true` for the main theorem scope) under standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), independently checked across Lean 4 (`lake --wfail build`), `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` (passed independent post-4K fidelity audit with `0 P0 / 0 P1`). Appendix comparisons and finite illustrative examples remain analytic alongside `verify.py`.
