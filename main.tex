@@ -995,8 +995,11 @@ It also checks the field identities on all $8^6$ scalar inputs, the nonlinear co
 The examples isolate individual steps.
 The general decoding and independence arguments, the estimate for arbitrary couplings, the existence of matrices and translations at every length, and the conclusions about closed regions are proved analytically.
 
+\subsection*{Formalization}
+An accompanying Lean~4 formalization archive (\texttt{two-unicast-lean4-v111.tar.gz}) accompanies this release and proves all three numbered statements of the paper (Theorem~1, Lemma~1, and Lemma~2, including Table~1 and arbitrary nonlinear relay wiring) unconditionally, using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The exported environment (19{,}235 declarations across 1{,}196 distinct theorem names) passes \texttt{lake --wfail build}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} with zero errors; see \texttt{LEAN\_BUNDLE/SCOPE.md} and \texttt{LEAN\_BUNDLE/README.md} for exact module mappings and reproduction commands.
+
 \section*{Acknowledgments}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed the manuscript, and take full responsibility for its content. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript preparation and editing.
+Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
 \small

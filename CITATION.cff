@@ -2,7 +2,8 @@ cff-version: 1.2.0
 message: "Please cite the paper below when using this manuscript or its verification program."
 title: "A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Acyclic Network"
 type: software
-version: "1.0.0"
+repository-code: "https://github.com/zxcipo753/two-unicast-zero-error-network-coding"
+version: "1.1.1"
 date-released: "2026-12-26"
 license: MIT
 authors: &authors
@@ -23,7 +24,7 @@ preferred-citation:
   authors: *authors
   year: 2026
   month: 12
-  version: "1.0.0"
+  version: "1.1.1"
 abstract: >-
   Two independent unicast pairs suffice to separate the closed zero-error and
   vanishing-average-error capacity regions of a noiseless directed acyclic
