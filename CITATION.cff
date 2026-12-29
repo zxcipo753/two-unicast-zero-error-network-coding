@@ -3,7 +3,7 @@ message: "Please cite the paper below when using this manuscript or its verifica
 title: "A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Acyclic Network"
 type: software
 repository-code: "https://github.com/zxcipo753/two-unicast-zero-error-network-coding"
-version: "1.1.1"
+version: "1.1.2"
 date-released: "2026-12-26"
 license: MIT
 authors: &authors
@@ -24,16 +24,19 @@ preferred-citation:
   authors: *authors
   year: 2026
   month: 12
-  version: "1.1.1"
+  version: "1.1.2"
 abstract: >-
-  Two independent unicast pairs suffice to separate the closed zero-error and
-  vanishing-average-error capacity regions of a noiseless directed acyclic
-  network. In a network with 76 vertices and 160 edges, both sources can
-  transmit 168 bits per use with vanishing joint average error. Every
-  zero-error block code has sum rate at most 336 − 1/26 bits per use, even with
-  arbitrary nonlinear relay functions. Adding one edge of any positive
-  capacity restores the corner (168, 168) in the zero-error closure.
-  Nine bits per sufficiently long block on that edge suffice.
+  We construct a noiseless directed acyclic network with two independent
+  unicast pairs in which each source can send 168 bits per use with vanishing
+  joint average error, yet every zero-error code has sum rate at most 336 −
+  1/16. The network has 76 vertices and 160 edges, and the bound allows
+  arbitrary nonlinear relays. A single pair cannot exhibit such a gap. The
+  converse bounds the information two receivers can extract from a shared
+  word. It then lifts couplings of source projections to full messages, so
+  that the same decoding constraints control pairs created by conditional
+  resampling. Adding a single edge of any positive capacity restores the
+  corner (168, 168) in the closed zero-error region. Five bits per
+  sufficiently long block on that edge suffice.
 keywords:
   - network coding
   - two-unicast networks

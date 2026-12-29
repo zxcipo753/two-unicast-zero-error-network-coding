@@ -1,9 +1,4 @@
 """Finite checks for the two-unicast paper. Requires main.tex and Python 3.8+."""
-import os
-for key in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS",
-            "NUMEXPR_NUM_THREADS", "VECLIB_MAXIMUM_THREADS", "BLIS_NUM_THREADS"):
-    os.environ[key] = "1"
-
 from collections import Counter, defaultdict
 from fractions import Fraction as Q
 from itertools import product, combinations
@@ -34,7 +29,9 @@ def manuscript():
     source = Path(__file__).with_name("main.tex").read_text(encoding="utf8")
     for item in ("b=(168,168)", r"336-\frac{1}{26}", r"n\le26\Delta",
                  r"410\Delta+12", r"417\Delta+39", r"a_V\to a_A",
-                 r"2^{-n/27}", r"(n+1)\eta\ge9"):
+                 r"2^{-n/27}", r"(n+1)\eta\ge9", r"n\le16\Delta",
+                 r"336-\frac{1}{16}", r"2^{-n/24}", r"(n+1)\eta\ge5",
+                 r"(335,336)", r"(504,503)", r"n\le22\Delta", r"3h\le 215n+2\Delta"):
         check(item in source, ("manuscript constant", item))
 
     # Table 1 consists of three tabular environments. Each body has one
@@ -423,6 +420,25 @@ def field_checks():
     pairs = list(combinations(range(9), 2))
     pairs = [(a, b-1) for a, b in pairs]
     check(len(pairs) == 36 and 36**4 == 1679616 < 2**21, "pair budget")
+    # A scalar version of the resampling example. Give each old (x,y)
+    # four equally likely ways of drawing two endpoints with replacement.
+    old, crossed = defaultdict(Counter), defaultdict(Counter)
+    for a, b, x, y in product(domain, repeat=4):
+        old[x, mm[a][x] ^ b, y, mm[a][y] ^ b][a, b] += 1
+        w = min(x, y), max(x, y)
+        for xp, yp in product((x, y), repeat=2):
+            crossed[xp, mm[a][xp] ^ b, yp, mm[a][yp] ^ b, w][a, b] += 1
+    for cells, expected in [(old, Q(1, 8)), (crossed, Q(9, 16))]:
+        equal = total = 0
+        for key, counts in cells.items():
+            diagonal = key[0] == key[2]
+            check(len(counts) == (8 if diagonal else 1), "line ambiguity")
+            check(len(set(counts.values())) == 1, "uniform posterior on lines")
+            total += sum(counts.values())
+            if diagonal:
+                equal += sum(counts.values())
+        check(Q(equal, total) == expected, "equal abscissae")
+    print("Scalar resampling: coincidence probabilities 1/8 and 9/16.")
     curves = defaultdict(lambda: defaultdict(list))
     count = 0
     for a, b, x, y in product(domain, repeat=4):
@@ -551,7 +567,7 @@ def nonlinear(mm):
     left, right = (run(a, 1, False) for a in (0, 4))
     check(left[0]["L"] != right[0]["L"] and left[0]["R"] == right[0]["R"], "different inputs")
     check(left[2] == right[2] and left[1]["L"] == right[1]["L"], "entire left sink collision")
-    print("Nonlinear control: cubic permutation fixes zero, collides at all ones, shift repairs.")
+    print("Nonlinear control: the cubic map exchanges 0 and 1, moving the collision when Y is zero.")
 
 
 def bounds():
@@ -574,15 +590,37 @@ def bounds():
     guard_loss = 1  # two opposite cut deficits sum to one common deficit
     secondary_loss = 1+2*guard_loss
     primary_k = guard_loss+1
-    rhs_loss = 1+3+5*secondary_loss+primary_k
-    lhs_loss = 2+3
-    check((guard_loss, secondary_loss, primary_k, rhs_loss, lhs_loss) ==
-          (1, 3, 2, 21, 5), "charges")
-    check(Q(cap+1-cap, rhs_loss+lhs_loss) == Q(1, 26), "gap")
+    # In the crossed observation the two coupled projections each cost one.
+    fixed_loss = 2 + 5*(secondary_loss-1) + (primary_k-1)
+    coarse = 3 + fixed_loss + 6
+    check(coarse == 22 <= 26, "coarse converse")
+    # Each group comprises the masks, the core's private port and all
+    # private ports for the masks. Each noncore port must occur just once.
+    groups = dict(C=["P_C"], X=["P_X"], Y=["P_Y"], K=["Q_B", "Q_C"])
+    port_groups = {i: ps+["E_"+j for j in [i]+ps] for i, ps in groups.items()}
+    check(Counter(p for group in port_groups.values() for p in group) ==
+          Counter([p for p in SIZE if p not in groups]+["E_"+p for p in SIZE]),
+          "disjoint noncore groups")
+    charges = {i: len(ps)+(i == "K") for i, ps in groups.items()}
+    check(list(charges.values()) == [1, 1, 1, 3], "residual deficit coefficients")
+    check((3*72-(cap+24+24), fixed_loss, max(charges.values())) == (1, 13, 3),
+          "joint entropy gap")
+    check(3 == max(charges.values()) and fixed_loss + max(charges.values()) == 16,
+          "cancellation of the core deficit")
+    check(Q(21, 20)**96 * Q(5, 7)**16 < Q(1, 2), "optimized exponent")
+    # Exact product bound for all eight class sizes summing to 4n.
+    check(3*(3*4-8*2) == -12 and 8*3 <= 2**5, "indexed matrices")
+    for z in product(range(8), repeat=4):
+        sizes = [z.count(a) for a in range(8)]
+        failure = Q(1)
+        for size in sizes:
+            failure *= Q(2**(3*size)-1, 4)**3
+        check(sum(sizes) == 4 and failure < Q(1, 4096), "partition at length one")
     check(2 + 24*(5*secondary_loss + primary_k) == 410, "literal lists")
     check(3*72 == 216 and cap + 24 + 24 == 215, "list margin")
     check((3+3*2+24*(5*secondary_loss+primary_k), 3+3*12) == (417, 39), "list proof")
-    print("Budgets: control 203 < 204, margin 168 - 167, loss 21 + 5, gap 1/26.")
+    print("Coordination: 24 choices in five bits, moment exponent above 1/24.")
+    print("Budgets: control 203 < 204, margin 168 - 167, gaps 1/26, 1/22 and 1/16.")
 
 
 def identities():
@@ -623,18 +661,69 @@ def identities():
     # Conditional crossing, followed by an identity on the original law.
     same(h("AB", "WK"), h("C", "WK")+h("A", "CWK")+h("B", "CWK")+
          neg(mi("A", "B", "CWK"))+neg(h("C", "ABWK")), "resampled pair")
-    same(h("A", "CWK"), h("CXY", "CWK")+h("A", "CXYWK")+
-         neg(h("X", "ACWK"))+neg(h("Y", "ACXWK")), "A fiber")
-    same(h("B", "CWK"), h("CXY", "CWK")+h("B", "CXYWK")+
-         neg(h("Y", "BCWK"))+neg(h("X", "BCYWK")), "B fiber")
-    same(h("CXY", "K")*2+neg(h("A", "K")+h("B", "K")+h("W", "AK")+h("W", "BK")+h("C", "WK")),
-         h("C", "WK")+h("CXY", "CWK")*2+neg(h("A", "WK")+h("B", "WK")+h("W", "CXYK")*2),
-         "cancel W")
-    same(h("C", "WK")+neg(h("W", "CK")), mi("C", "XY", "K")+h("C", "XYWK")+
-         neg(h("W", "CXYK")+mi("W", "XY", "K")), "C estimate")
-    same(h("W", "PK")+h("K", "PZ")+neg(h("Z")+h("W")+h("K", "WPZ")),
-         neg(mi("Z", "PK")+h("Z", "WPK")+mi("W", "PZ")), "key estimate")
+    # T denotes the pair (W,K). On the resampled law we use conditional
+    # independence. On the original law W is determined by C,X,Y,K.
+    same(h("CXT")+h("CYT")+neg(h("CT")), h("CXYT")+mi("X", "Y", "CT"),
+         "joint resampling")
+    same(h("AT")+h("BT")+neg(h("T")), h("ABT")+mi("A", "B", "T"), "two views")
+    same(h("CXYT"), h("ABT")+h("CXY", "ABT")+neg(h("AB", "CXYT")), "decoding")
+    for i in "CXY":
+        rest = "CXY".replace(i, "")+"WK"
+        same(h("CXYK")+h("W", "CXYK"), h(rest)+h(i, rest), "core slice")
+    same(h("WPK")+h("Z", "WPK"), h("WPZ")+h("K", "WPZ"), "key estimate")
+    same(h("MD")+h("E", "MD"), h("M")+h("DE", "M"), "port complement")
     print("Formal entropy identities: integer coefficient checks passed.")
+
+
+def binary_inner_bound():
+    """Check the C and K rows of the four-source binary construction, over GF(2)."""
+    def rank(rows):
+        basis = {}
+        for r in rows:
+            while r:
+                pivot = r.bit_length()
+                if pivot not in basis:
+                    basis[pivot] = r
+                    break
+                r ^= basis[pivot]
+        return len(basis)
+
+    def add(a, b):
+        check(len(a) == len(b), "binary sum")
+        return [u ^ v for u, v in zip(a, b)]
+
+    for n, z, p, h, ell, short in [(2, 5, 18, 6, 5, 0), (3, 8, 28, 8, 7, 1)]:
+        bits = iter(1 << i for i in range(72*n-1))
+
+        def take(k):
+            return [next(bits) for _ in range(k)]
+
+        Z, P, Qpart, H = take(z), take(p), take(p), take(h)
+        XP, XH, YQ, YH, K = take(p), take(h), take(p), take(h), take(24*n-short)
+        C, X, Y = Z+P+Qpart+H, XP+XH, YQ+YH
+        check(next(bits, None) is None, "binary dimension")
+        L, R, J = add(P, XP), add(Qpart, YQ), add(H, add(XH, YH))
+        A = X+P+Z[short:]+H[:ell]
+        B = Y+Qpart+Z[:short]+Z[2*short:]+H[ell:]
+        V, U = XP+YQ+add(XH, YH)[short:], J+add(L, R)
+        if short:
+            W = [Z[0] ^ Z[1] ^ J[0]] + add(K, Z+L+R+J[1:])
+        else:
+            W = add(K, Z+L+R+J+[0])
+        for name, word in zip("ABUVW", (A, B, U, V, W)):
+            check(len(word) == CORE[name][0]*n, (name, n))
+        for obs, demand in [(A+B, C+X+Y), (W+X+Y+K, C), (W+C+Y+K, X),
+                            (W+C+X+K, Y), (W+A+U, K), (W+B+U, K), (W+C+V, K)]:
+            check(rank(obs) == rank(obs+demand), ("binary recovery", n))
+        data = dict(C=C, X=X, Y=Y, K=K)
+        lengths = {s: BUDGET[s]*n for s in BUDGET}
+        for label, word in data.items():
+            missing = SIZE[label]*n-len(word)
+            check(missing == int(label == ("K" if short else "C")), label)
+            lengths[OWNER[label]] -= missing
+        check((lengths["L"], lengths["R"]) == ((335, 336) if n == 2 else (504, 503)),
+              "two-unicast binary rates")
+    print("Binary inner bound: seven recovery tests at each of lengths two and three.")
 
 
 if __name__ == "__main__":
@@ -644,6 +733,7 @@ if __name__ == "__main__":
     guard()
     shared_key()
     field_checks()
+    binary_inner_bound()
     identities()
     bounds()
     print("PASS")

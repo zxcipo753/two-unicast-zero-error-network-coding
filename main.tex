@@ -11,9 +11,7 @@
 \usepackage{xcolor,microtype,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage{hyperref}
-\definecolor{blueink}{RGB}{21,70,108}
-\definecolor{warmink}{RGB}{142,61,30}
-\hypersetup{colorlinks=true,linkcolor=blueink,citecolor=blueink,urlcolor=blueink,
+\hypersetup{hidelinks,
   pdfauthor={Qian Peng and Peiwei Wu},
   pdftitle={A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Acyclic Network},
   pdfsubject={Closed capacity regions and single-edge removal in two-unicast network coding},
@@ -49,13 +47,13 @@
 \maketitle
 \vspace{-1.1em}
 \begin{abstract}
-Two independent unicast pairs suffice to separate zero-error capacity from vanishing-error capacity on a noiseless directed acyclic network.
-We construct a network with 76 vertices and 160 edges on which each source can send 168 bits per use with vanishing joint average error.
-Every zero-error block code has sum rate at most $336-1/26$, even with arbitrary nonlinear relay functions.
-The converse first bounds the information carried to the two sinks by a pair of edges fed by one common word.
-It then lifts couplings of selected source projections to the full messages, controlling the ambiguity created by conditional resampling.
-Adding one edge of any positive capacity restores the corner in the closed zero-error region.
-Nine bits per sufficiently long block on that edge suffice.
+We construct a noiseless directed acyclic network with two independent unicast pairs in which each source can send 168 bits per use with vanishing joint average error, yet every zero-error code has sum rate at most $336-1/16$.
+The network has 76 vertices and 160 edges, and the bound allows arbitrary nonlinear relays.
+A single pair cannot exhibit such a gap.
+The converse bounds the information two receivers can extract from a shared word.
+It then lifts couplings of source projections to full messages, so that the same decoding constraints control pairs created by conditional resampling.
+Adding a single edge of any positive capacity restores the corner $(168,168)$ in the closed zero-error region.
+Five bits per sufficiently long block on that edge suffice.
 \end{abstract}
 
 \section{Introduction}
@@ -69,6 +67,7 @@ A separation of closed regions must control all such codes, including those that
 Write $\Rzero$ and $\Rvan$ for the closed zero-error and vanishing-average-error rate regions, respectively, in bits per network use.
 At length $n$ the two sources have independent uniform messages of sizes $N_L,N_R$ and rates $R_s=n^{-1}\log_2 N_s$.
 Each sink demands only its own source message.
+We state the bounds proved in the Lean~4 archive. Sections~\ref{sec:gap}, \ref{sec:matrix} and~\ref{sec:edge} sharpen the sum-rate bound, the error exponent and the coordination budget, respectively.
 
 \begin{theorem}\label{thm:gap}
 The directed acyclic network $G$ of Section~\ref{sec:graph} has $76$ vertices and $160$ edges.
@@ -88,31 +87,31 @@ With one unicast pair, a cut of capacity $u$ distinguishes at most $2^{nu}$ succ
 Thus $(1-p)N\le 2^{nu}$ at block error $p$, giving the min-cut upper bound as $p\to0$.
 Conversely, decompose a maximum flow into paths and round down the number of bits sent on each path over $n$ uses.
 The loss is bounded by the number of paths, so routing attains the min-cut in the zero-error closure~\cite{FF}.
-Thus $k=2$ is the minimum number of pairs.
+Thus two pairs are necessary and sufficient.
 
 \newpage
 \subsection{Related work}\label{sec:related}
 
 Langberg and Effros proved equality of the two capacities for colocated sources and for index coding~\cite[Theorems~1 and~2]{LE11}.
-They related the general question to edge removal~\cite{LE11,LE20}.
-In Mergen's example~\cite[Sec.~I-A]{Mergen}, a prescribed adder at one relay creates a gap that disappears when the relay is free.
-Our relays are unrestricted, and the edge causing the zero-error discontinuity lies in the two-unicast network itself.
+They related the general question to edge removal~\cite{LE11,LE20} and proved equality for undirected networks~\cite[Corollary~2]{Undirected}.
+In Mergen's example~\cite[Sec.~I-A]{Mergen}, a prescribed adder creates a gap that disappears when the relay is free.
+Here every relay is free, and the added edge lies in the two-unicast network itself.
 
-\heading{From four sources to two demands}
+\heading{From seven sinks to two}
 In earlier work~\cite[Theorem~1 and Corollary~4]{PW}, we determined both closed regions for a network with four independent sources $C,X,Y,K$ and seven sinks.
 One sink demanded $(C,X,Y)$, three demanded one component each, and three demanded $K$.
 The vanishing-error box had corner $(24,12,12,24)$.
 Zero error imposed exactly one further constraint, $2R_C+2R_X+2R_Y+3R_K\le167$.
 
-We reuse the five internal words, the finite-field code and the fixed-matrix translation argument of~\cite{PW}.
+We reuse the five internal words, the finite-field code and both ways of selecting translations from~\cite{PW}.
 The seven recovery conditions require a new argument.
 Two ports of one source may be arbitrarily dependent.
 Each receiver can decode jointly from all its inputs.
-The four-source argument therefore leaves the two-unicast case open. By max-flow min-cut, this is the smallest possible number of pairs for a gap.
+At the corner, the two sink budgets force each port to be useful. Near the corner, we must quantify how much ambiguity a small rate deficit can hide.
 
 \heading{Two-unicast reductions}
 Kamath, Anantharam, Tse and Wang reduce exact zero-error feasibility for multiple unicasts to a two-unicast problem~\cite{KATW}.
-Their preprint distinguishes this from capacity for nonlinear codes~\cite[Theorem~6, Table~II and Remark~5]{KATW}.
+For nonlinear codes, their preprint distinguishes exact feasibility from membership in the closed region~\cite[Theorem~6, Table~II and Remark~5]{KATW}.
 Wong, Effros and Langberg~\cite{WEL} relate a capacity reduction to an edge-removal property.
 Our converse directly bounds the rate loss at every block length.
 
@@ -151,7 +150,7 @@ The bound in~\eqref{eq:gap} persists under limits and downward restriction.
 Source $s\in\{L,R\}$ holds $S_s$ and sink $t_s$ demands $S_s$.
 Write $\bar L=R$, $\bar R=L$.
 Each label $i$ in Table~\ref{tab:graph} denotes a word sent by its owner $s(i)$.
-An observation $O_i$ is a tuple of parent words.
+An observation $O_i$ lists parent words available to an encoder.
 Each entry requires a separate edge.
 
 \begin{table}[ht]
@@ -240,7 +239,7 @@ This bound holds also on $G_\eta$.
 \newpage
 \section{What the two receivers force}\label{sec:local}
 
-The first two parts of Table~\ref{tab:graph} come from our auxiliary nine-pair construction.
+The first two parts of Table~\ref{tab:graph} suggest an auxiliary problem with nine unicast pairs.
 If the nine labels were independent messages and each $O_i$ fed a separate receiver demanding $i$, one could vary an auxiliary message while holding the others fixed.
 Here those labels are functions of just two messages.
 The last stage of each row lets one common word $Z_i$ serve two different receivers.
@@ -256,11 +255,11 @@ We show that uncertainty about $i$ given $O_i,E_i$ forces a loss in the sum rate
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
-  enc/.style={draw=blueink,fill=blueink!5,rounded corners=2pt,minimum width=1.35cm,
+  enc/.style={draw=black,fill=white,rounded corners=2pt,minimum width=1.35cm,
     minimum height=.66cm,inner sep=3pt},
-  head/.style={draw=blueink,fill=white,minimum width=1.15cm,minimum height=.60cm,inner sep=2pt},
-  flow/.style={->,draw=blueink,line width=.62pt},
-  side/.style={->,draw=warmink,line width=.62pt}]
+  head/.style={draw=black,fill=white,minimum width=1.15cm,minimum height=.60cm,inner sep=2pt},
+  flow/.style={->,draw=black,line width=.62pt},
+  side/.style={->,draw=black,densely dashed,line width=.62pt}]
 \node[enc] (z) at (2.05,0) {$a_{Z_i}$};
 \node[head] (b) at (4.9,0) {$b_{Z_i}$};
 \node[enc] (u) at (7.70,.75) {$a_{I_i}$};
@@ -280,7 +279,7 @@ We show that uncertainty about $i$ given $O_i,E_i$ forces a loss in the sum rate
 \draw[side] (e.east) -| (u.north);
 \draw[side] (i.east) -| (v.south);
 \end{tikzpicture}
-\caption{One of the nine rows. The double arrow stands for the separate edges from the heads in $O_i$. The two outgoing edges of $b_{Z_i}$ may carry different functions of $Z_i$.}
+\caption{One of the nine rows. Dashed arrows show the side inputs. The double arrow stands for the separate edges from the heads in $O_i$. The two outgoing edges of $b_{Z_i}$ may carry different functions of $Z_i$.}
 \label{fig:pair}
 \end{figure}
 
@@ -289,7 +288,7 @@ We show that uncertainty about $i$ given $O_i,E_i$ forces a loss in the sum rate
 Fix a zero-error code and use the independent uniform input law.
 Put $c_i=nh_i$, $\Delta_s=168n-H(S_s)$ and $\Delta=\Delta_L+\Delta_R$.
 Use $c(D)$ for the sum of bit budgets in a tuple $D$.
-The port tuple of each source determines that source.
+The port tuple of each source determines its message.
 Indeed, if two distinct messages gave the same tuple, fixing the other message would give identical observations at the intended sink.
 Thus the total entropy of the 18 ports is $336n-\Delta$.
 
@@ -506,116 +505,110 @@ Draw $C,W,K$ under the original law.
 Conditional on these three variables draw $X',Y'$ independently with laws $\Pr(X\in\cdot\mid C,W,K)$ and $\Pr(Y\in\cdot\mid C,W,K)$.
 Set $A'=A(C,X')$ and $B'=B(C,Y')$.
 After averaging over $C,W,K$, the pair $((C,X'),Y')$ has the required two marginals.
-Applying Lemma~\ref{lem:lift} to this coupling \emph{before} conditioning on $W,K$ yields
-\begin{equation}\label{eq:zeta}
- \zeta=H(C\mid A',B',W,K)
- \le H(C,X'\mid A',B')\le\Delta.
-\end{equation}
-The first entropy uses the old $W,K$.
-The lift need not reproduce either of them.
-In particular there is no assertion that $W(C,X',Y',K)=W$.
-
-Two further estimates hold under the original law.
-Because $Y$ is independent of $(C,X)$, conditioning on $Y$ leaves $H(X\mid A,C)$ unchanged.
-Given $C,Y$ we can then supply $B$.
-Likewise, given $C,B$, we can supply $X$ without changing the uncertainty about $Y$, and then compute $A$.
-Using~\eqref{eq:lift} at the original coupling gives
-\begin{equation}\label{eq:ax}
+Write $T=(W,K)$, retaining the \emph{old} values.
+We need the ambiguity of the entire triple, since recovering $C$ alone would leave two more recovery costs.
+Conditioning reduces entropy, so Lemma~\ref{lem:lift} applied to the averaged coupling gives
+\begin{equation}\label{eq:joint}
 \begin{aligned}
- a_X&=H(X\mid A,C,W,K)\le H(X\mid A,C,Y)\le H(C,X\mid A,B)\le\Delta,\\
- a_Y&=H(Y\mid B,C,W,K)\le H(Y\mid B,C,X)\le H(Y\mid A,B)\le\Delta .
+ H(C,X',Y'\mid A',B',T)
+ &\le H(C,X'\mid A',B')+H(Y'\mid A',B')\\
+ &\le 2\Delta .
 \end{aligned}
 \end{equation}
-Neither $C,X$ nor $Y,K$ need be independent.
+The lift need not reproduce $T$. In particular we do not require $W(C,X',Y',K)=W$.
+
+\heading{Why the original law is insufficient}
+Take independent uniform $\alpha,\beta,X,Y$ in $\mathbb F_q$, $q=2^{12n}$, with $K$ independent. Put $C=(\alpha,\beta)$, $A=(X,\alpha X+\beta)$, $B=(Y,\alpha Y+\beta)$ and $W=\{X,Y\}$.
+Then $H(C\mid A,B)=12n/q$, since the slope is undetermined exactly when $X=Y$.
+Resampling gives a match with probability one on a repeated pair and $1/2$ otherwise, hence $(1+1/q)/2$ overall. Even given the old unordered pair, a single point leaves the slope uniform.
+Thus $H(C\mid A',B',T)=6n(1+1/q)$.
+This example uses only the local maps, without sink constraints.
 
 \newpage
 \section{The zero-error sum-rate bound}\label{sec:gap}
 
-We now combine the seven observations.
-For $i=C,X,Y$ let $M_{-i}$ denote the other two components of $M$.
-Write
+Keep $T=(W,K)$ and write $h=H(M,K)$, where $M=(C,X,Y)$.
+We will bound three copies of $h$ by grouping each observation with $T$.
+This keeps the same key in all three terms and avoids separate lower bounds on its conditional entropy.
+
+\heading{The crossed observation}
+The two draws are independent given $C,T$, and each has its original conditional law. Hence
 \[
- d_i=H(i\mid M_{-i},W,K),\qquad
+\begin{aligned}
+ H(C,X,T)+H(C,Y,T)-H(C,T)
+ &=H(C,X',Y',T)\\
+ &\le H(A',B',T)+2\Delta\\
+ &\le H(A,T)+H(B,T)-H(T)+2\Delta .
+\end{aligned}
+\]
+The first inequality uses~\eqref{eq:joint}. The last uses subadditivity given $T$ and the unchanged marginals of $(A',T)$ and $(B',T)$.
+Rearranging gives
+\begin{equation}\label{eq:cross}
+\begin{aligned}
+ &H(C,X,T)+H(C,Y,T)+H(T)\\
+ &\qquad\le H(A,T)+H(B,T)+H(C,T)+2\Delta .
+\end{aligned}
+\end{equation}
+
+\heading{Three copies of the core}
+For $i=C,X,Y$ let $M_{-i}$ denote the other two components of $M$. Put
+\[
+ d_i=H(i\mid M_{-i},T),\qquad
  k_{PZ}=H(K\mid W,P,Z),\qquad
  \keypairs=\{(A,U),(B,U),(C,V)\}.
 \]
-The three $d_i$ and the terms $k_{BU},k_{CV}$ each cost at most $3\Delta$ by~\eqref{eq:res}.
-The term $k_{AU}$ costs at most $2\Delta$ by~\eqref{eq:au}.
-With~\eqref{eq:zeta} and~\eqref{eq:ax} this gives
+As $W$ is a function of $M,K$, the first two terms on the left of~\eqref{eq:cross} are $h-d_Y$ and $h-d_X$.
+The third satisfies $H(T)\ge h-d_C-H(X,Y)\ge h-d_C-24n$.
+For each $(P,Z)\in\keypairs$ we have
+\[
+ H(P,T)\le H(W,P,Z,K)\le H(W)+H(P)+H(Z)+k_{PZ}.
+\]
+The three budgets on the right of~\eqref{eq:cross} therefore total at most
+$(3\cdot24+26+24+24+2\cdot12+21)n=191n$ before the key losses.
+It follows that
 \begin{equation}\label{eq:cost}
- \cE=a_X+a_Y+\zeta+\sum_{i\in\{C,X,Y\}}d_i+\sum_{(P,Z)\in\keypairs} k_{PZ}
- \le (3+5\cdot3+2)\Delta=20\Delta .
+ 3h\le 215n+2\Delta+\sum_{i\in\{C,X,Y\}}d_i+\sum_{(P,Z)\in\keypairs} k_{PZ}.
 \end{equation}
+By~\eqref{eq:res} and~\eqref{eq:au}, the two sums together cost at most $(5\cdot3+2)\Delta$.
+Since $h\ge72n-\Delta$, we obtain $n\le22\Delta$, which implies $n\le26\Delta$ as required in~\eqref{eq:gap}.
 
-\heading{The gain from resampling}
-Conditional on $C,W,K$, the words $A',B'$ are independent and have the respective original conditional marginals.
-Expanding $H(C,A',B'\mid W,K)$ in two orders and using subadditivity gives
+\heading{Charging disjoint ports}
+The preceding calculation lets every group of auxiliary ports spend the entire deficit.
+To see how much they can spend together, let $r=72n-h$ and for $i=C,X,Y,K$ put
+\[
+ D_i=(\cP_i,E_i,(E_p)_{p\in\cP_i}),\qquad
+ e_i=c(D_i)-H(D_i\mid M,K).
+\]
+Here $\cP_i$ in a tuple means the list of its port words.
+The four groups partition the fourteen noncore ports.
+Their joint conditional entropy is $336n-\Delta-h$, and their total budget is $264n$.
+Conditional subadditivity gives
+\[
+ e_i\ge0,\qquad \sum_i e_i\le\Delta-r.
+\]
+
+For any subtuple $J$ of $D_i$, we have $H(J\mid M,K)\ge c(J)-e_i$ by subtracting the budget of its complement in $D_i$.
+In the proof of~\eqref{eq:res}, the tuple $(p,D)$ is such a subtuple.
+Only the lower bound on its conditional entropy changes.
+Thus
+\[
+ d_i\le 2\Delta+e_i\quad(i=C,X,Y),\qquad
+ k_{BU},k_{CV}\le 2\Delta+e_K .
+\]
+In~\eqref{eq:au}, $J=(Q_B,Q_C,E_K)$ lies in $D_K$, so $I(M,K;J)\le e_K$ and $k_{AU}\le\Delta+e_K$.
+Using these estimates in~\eqref{eq:cost} gives
 \[
 \begin{aligned}
- &H(C\mid W,K)+H(A\mid C,W,K)+H(B\mid C,W,K)\\
- &\hspace{3em}=H(A',B'\mid W,K)+\zeta\\
- &\hspace{3em}\le H(A\mid W,K)+H(B\mid W,K)+\zeta .
+ 216n-3r=3h
+ &\le 215n+13\Delta+e_C+e_X+e_Y+3e_K\\
+ &\le 215n+16\Delta-3r .
 \end{aligned}
 \]
-Given $A,C,W,K$ the remaining uncertainty in $M$ is $a_X+d_Y$.
-Indeed after $X$ is supplied, $A$ is determined by $C,X$.
-Interchanging the roles gives $a_Y+d_X$ for $B$.
-Since $A,B$ are functions of $M$,
-\[
-\begin{aligned}
- H(A\mid C,W,K)&=H(M\mid C,W,K)-a_X-d_Y,\\
- H(B\mid C,W,K)&=H(M\mid C,W,K)-a_Y-d_X.
-\end{aligned}
-\]
-Use $H(M\mid W,K)=H(M\mid K)-H(W\mid K)$, since $W$ is determined by $M,K$.
-For $P=A,B$, use $H(P\mid W,K)=H(P\mid K)+H(W\mid P,K)-H(W\mid K)$.
-The two copies of $H(W\mid K)$ cancel, and $H(P\mid K)\le H(P)$ gives
-\begin{equation}\label{eq:cross}
-\begin{aligned}
- 2H(M\mid K)
- &\le H(A)+H(B)+H(W\mid A,K)+H(W\mid B,K)\\
- &\quad +H(C\mid W,K)+a_X+a_Y+d_X+d_Y+\zeta.
-\end{aligned}
+Consequently every zero-error code on this graph satisfies
+\begin{equation}\label{eq:strong}
+ n\le16\Delta,\qquad R_L+R_R\le336-\frac{1}{16}.
 \end{equation}
-
-\heading{Putting the three key observations in the same form}
-To create a third term involving $W$, observe that
-\[
-\begin{aligned}
- H(C\mid W,K)-H(W\mid C,K)
- &=H(C\mid K)-H(W\mid K)\\
- &\le I(C;X,Y\mid K)+d_C\le \Delta+d_C .
-\end{aligned}
-\]
-Indeed $H(C\mid X,Y,K)\le H(W\mid X,Y,K)+d_C$.
-Also $H(C\mid X,Y,K)\ge24n-\Delta$ by the port budgets, while $H(C\mid K)\le24n$.
-
-For each $(P,Z)\in\keypairs$, both words are functions of $M$ alone.
-Hence $H(K\mid P,Z)\ge H(K\mid M)\ge24n-\Delta$.
-The chain rule gives
-\[
-\begin{aligned}
- H(W\mid P,K)
- &\le H(Z)+H(W\mid P,Z,K)\\
- &=H(Z)+H(W\mid P,Z)-H(K\mid P,Z)+k_{PZ}\\
- &\le H(Z)+H(W)-(24n-\Delta)+k_{PZ}.
-\end{aligned}
-\]
-Use these three bounds in~\eqref{eq:cross}, together with $H(M\mid K)\ge48n-\Delta$ and~\eqref{eq:cost}.
-We obtain
-\[
-\begin{aligned}
- 168n-5\Delta
- &=2(48n-\Delta)+3(24n-\Delta)\\
- &\le H(A)+H(B)+2H(U)+H(V)+3H(W)+\Delta+\cE\\
- &\le (26+24+2\cdot12+21+3\cdot24)n+21\Delta\\
- &=167n+21\Delta .
-\end{aligned}
-\]
-It follows that $n\le26\Delta$, proving~\eqref{eq:gap} for every block length.
-The factor 26 accounts for five uses of lower bounds on port entropy, one allowance for $I(C;X,Y\mid K)$ and the twenty units in~\eqref{eq:cost}.
 Appendices~\ref{app:three} and~\ref{app:list} give a counting interpretation and a separate, weaker bound.
-
 
 \section{A code at the corner}\label{sec:code}
 
@@ -640,7 +633,7 @@ The identity
  z^2+dz+e=\alpha z+\beta+(z-X)(z-Y)
 \]
 puts the two points with abscissae $X,Y$ on both the line and the monic quadratic.
-Two distinct points determine the line.
+In each coordinate, two points with distinct abscissae determine the line.
 Even one point on the quadratic determines $e$ when $d$ is known.
 These two ways of reading the points serve different receivers.
 
@@ -693,6 +686,14 @@ Using the resulting nine estimates in~\eqref{eq:xor} delivers the correct 18 slo
 Each sink concatenates its nine slots.
 There is only one failure event to bound.
 
+\heading{Two zero-error points}
+The same delivery rule works with the binary codes in~\cite[Sec.~5]{PW}.
+They meet all seven recovery requirements with one bit missing from $C$ at length two or from $K$ at length three.
+Pad the shortened word with a zero at its port, drop the padding when applying the binary code and restore it before masking or cancellation.
+With all other ports full, the left and right message lengths are $(335,336)$ bits in two uses and $(504,503)$ bits in three.
+Repetition gives the rate pairs $(168-1/2,168)$ and $(168,168-1/3)$ in $\Rzero(G)$.
+Together with~\eqref{eq:strong}, this places the loss in zero-error sum capacity between $1/16$ and $1/3$.
+
 \subsection{Choosing the binary map}\label{sec:matrix}
 
 Take a $2n$ by $12n$ matrix of independent fair bits.
@@ -711,16 +712,20 @@ Averaging over the input and matrix gives an upper bound
  \rho=\left(\frac{17}{16}\right)^{12}\frac49 .
 \]
 Since $2\cdot17^{108}4^9<16^{108}9^9$, we have $\rho^9<1/2$.
-For each $n$ fix a matrix whose probability of noninjectivity under the input law is at most $2^{-n/27}$.
+More generally, using $u$ in place of $3/2$ gives a bound of $[(7/8+u/8)^4u^{-2/3}]^n$ for $1\le u\le8$.
+The logarithmic derivative of the bracket is $4/(7+u)-2/(3u)$, so its minimum occurs at $u=7/5$.
+The minimum is $(21/20)^4(5/7)^{2/3}<2^{-1/24}$.
+For each $n$ fix a matrix whose probability of noninjectivity is at most $2^{-n/24}$ and hence at most $2^{-n/27}$.
 It is part of the code before the messages are chosen.
 This proves the vanishing-error assertion of Theorem~\ref{thm:gap}.
 
+\newpage
 \section{Discontinuity under removal of a single edge}\label{sec:edge}
 
 In $G$ there is no directed path from $v_Y$ to $a_A$ or from $v_X$ to $a_B$.
 The encoders $a_V,a_U,a_W$ receive both inputs but have no path to either point encoder.
-For the forwarding program of Section~\ref{sec:code}, a shift chosen from the left message alone can always be defeated by a right message with $Y$ equal to the shifted $X$.
-All slope positions would then be erased.
+For the forwarding program of Section~\ref{sec:code}, no shift chosen from the left message alone guarantees injectivity on the erased coordinates.
+The right source can have $Y$ equal to the shifted $X$, erasing all $12n$ slope bits while the syndrome has only $2n$ bits.
 Section~\ref{sec:gap} excludes zero-error rates approaching $b$ even if all encoders are changed.
 
 Add the single edge $a_V\to a_A$.
@@ -728,7 +733,6 @@ The network remains acyclic, with 161 edges and longest path length ten.
 An index on that edge can depend on both $X$ and $Y$.
 We show that nine bits always suffice for a suitable table known throughout the network.
 
-\newpage
 \heading{Covering by translations}
 For the fixed $L_n$ of Section~\ref{sec:matrix}, call $z\in\F^{4n}$ bad if the matrix fails to be injective on the subspace supported on the zero coordinates of $z$.
 Because $X-Y$ is uniform, the bad fraction is at most $2^{-n/27}$.
@@ -739,7 +743,14 @@ The expected number of vectors for which all 512 translations are bad is at most
  2^{12n}(2^{-n/27})^{512}=2^{-188n/27}<1 .
 \]
 Fix a list $t_0,\ldots,t_{511}$ that misses none.
-For each input let $j$ be the least index for which $X-Y+t_j$ is good, and put $X^\star=X+t_j$.
+Use a fixed rule to choose a good index $j$ for each difference, for example the least one with $X-Y+t_j$ good. Put $X^\star=X+t_j$.
+
+\heading{A limit of the translation method}
+For $n\ge8$, even five choices cannot guarantee injectivity, allowing a different $2n$-row matrix with each shift.
+Assign each choice a disjoint set of $\lfloor 2n/3\rfloor+1$ coordinates. This fits since $5(2n/3+1)\le4n$.
+On its assigned set put $z$ equal to the negative of that shift.
+Each choice then erases more than $2n$ slope bits, so every corresponding restriction has a nonzero kernel.
+This obstruction concerns only the stated injectivity test.
 
 \heading{Who computes and who receives the index}
 Use the original length-$n$ messages in $n+1$ uses.
@@ -763,9 +774,9 @@ Figure~\ref{fig:index} traces the index to the encoders that use it.
 \begin{figure}[ht]
 \centering
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small,
- v/.style={draw=blueink,fill=blueink!4,minimum height=.70cm,minimum width=1.25cm,rounded corners=2pt},
- use/.style={draw=blueink,minimum height=.70cm,minimum width=3.1cm,rounded corners=2pt},
- copy/.style={->,line width=.68pt,draw=blueink}]
+ v/.style={draw=black,fill=white,minimum height=.70cm,minimum width=1.25cm,rounded corners=2pt},
+ use/.style={draw=black,minimum height=.70cm,minimum width=3.1cm,rounded corners=2pt},
+ copy/.style={->,line width=.68pt,draw=black}]
 \node[v] (V) at (0,0) {$a_V$};
 \node[v] (A) at (3.25,0) {$a_A$};
 \node[v] (W) at (3.25,-1.38) {$a_W$};
@@ -773,17 +784,18 @@ Figure~\ref{fig:index} traces the index to the encoders that use it.
 \node[v] (BW) at (5.85,-1.38) {$b_W$};
 \node[use] (FA) at (9.5,0) {$a_{F_C},a_{F_X},a_{F_Y}$};
 \node[use] (ZW) at (9.5,-1.38) {$a_{Z_{P_C}},a_{Z_{P_X}},a_{Z_{P_Y}}$};
-\draw[->,warmink,line width=1.1pt] (V) -- node[above] {new edge} node[below] {$j$} (A);
+\draw[->,black,line width=1.1pt] (V) -- node[above] {new edge} node[below] {$j$} (A);
 \draw[copy] (A) -- node[above] {$A,j$} (BA);
 \draw[copy] (W) -- node[above] {$W,j$} (BW);
 \draw[copy] (BA) -- (FA);
 \draw[copy] (BW) -- (ZW);
-\node[align=center,font=\footnotesize,text=blueink] at (0,-1.38) {$a_W$ computes $j$\\from $X,Y$};
+\node[align=center,font=\footnotesize,text=black] at (0,-1.38) {$a_W$ computes $j$\\from $X,Y$};
 \end{tikzpicture}
 \caption{Routes to the encoders that read the index. Each arrow into a group represents three edges. The remaining copies of $A,W$ also carry $j$, which their recipients can ignore.}
 \label{fig:index}
 \end{figure}
 
+\newpage
 \heading{Recovering the original messages}
 The encoders of $F_C,F_X,F_Y$ read $j$ from $A$ and recover $C,X^\star,Y$ exactly.
 They undo the translation before~\eqref{eq:masks}, so the mask for $X$ uses the true $X$.
@@ -797,13 +809,26 @@ All nine estimates therefore equal the original labels, and~\eqref{eq:xor} suppl
 For fixed $\eta>0$, the new edge can transmit the index once $(n+1)\eta\ge9$.
 The two rates are then $168n/(n+1)$ and tend to 168.
 At $\eta=0$ the edge has a singleton alphabet, so it can be deleted.
-The cut bound of Section~\ref{sec:graph} and~\eqref{eq:gap} give a jump of at least $1/26$ in the supremum of the zero-error sum rate.
+The cut bound of Section~\ref{sec:graph} and~\eqref{eq:strong} give a jump of at least $1/16$ in the supremum of the zero-error sum rate.
 This completes the proof of Theorem~\ref{thm:gap}.
-The minimality assertion concerns the number of unicast pairs.
-The exact zero-error region of $G$, the optimal size of a separating network and the least possible coordination cost remain undetermined.
+
+\heading{Five bits if the index also selects the matrix}
+The matrix selection argument of~\cite[Sec.~6]{PW} works on this graph because $a_A$ writes the syndrome and every encoder that reads it receives the index in $A$.
+For each $a\in\F$ take the constant shift $(a,\ldots,a)$ and three independent random matrices as in Section~\ref{sec:matrix}, with all 24 matrices independent.
+For a fixed difference $z$ the eight sets $E_a=\{j:z_j+a=0\}$ partition the $4n$ positions.
+For each matrix at $a$ the probability of failure is at most $(2^{3|E_a|}-1)2^{-2n}$.
+The probability that all choices fail is strictly less than
+\[
+ \prod_{a\in\F}2^{3(3|E_a|-2n)}=2^{-12n}.
+\]
+The strict inequality matters because there are $2^{12n}$ differences.
+A union bound gives a fixed family that works for all of them.
+The three encoders seeing $X,Y$ select the first successful shift and matrix in a fixed order by testing injectivity on the corresponding subspace.
+They need no slope data.
+The five-bit index follows the same routes as before, so $(n+1)\eta\ge5$ now suffices.
+The exact zero-error region of $G$ and the minimum coordination budget on this edge remain undetermined.
 
 
-\newpage
 \appendix
 \section{A three-source comparison}\label{app:three}
 
@@ -918,7 +943,6 @@ Only these six lists require membership in $\Sigma$.
 For example, if $(c,x,y_1,k)$ and $(c,x_2,y,k)$ survive, the triple $(c,x,y)$ is covered by the primary guarantee even when $(c,x,y,k)$ was discarded.
 This distinction is what allows the next count.
 
-\newpage
 \subsection{Counting with multiplicity}
 
 Work within $\Sigma$ with the notation of Appendix~\ref{app:three}.
@@ -951,8 +975,9 @@ Combining with~\eqref{eq:lists} gives
  216n-3\Delta-3\le215n+3(2\Delta+12)+408\Delta,
  \qquad n\le417\Delta+39 .
 \]
-This already precludes sublinear deficit.
-The sharper bound is~\eqref{eq:gap}.
+Apply this estimate to $m$ independent repetitions of the same code, regarded as one block of length $mn$ and deficit $m\Delta$.
+Division by $m$ and passage to the limit give $n\le417\Delta$.
+The entropy argument gives the stronger bound~\eqref{eq:strong}.
 
 
 \section{Finite examples and verification}\label{app:checks}
@@ -971,7 +996,7 @@ Even with the syndrome some class of slopes has size at least $2^{12n-2n}=2^{10n
 At $n=1$, let the syndrome consist of the low two bits of the first slope in the polynomial basis.
 In~\eqref{eq:field} replace $X$ coordinatewise by $\phi(X)=X^3+1$.
 Cubing permutes the multiplicative group of order seven, and $\phi$ is nonaffine over the binary field.
-These encoders have raw $X$.
+The encoders that use $X$ in~\eqref{eq:field} all receive it directly.
 Invert $\phi$ in the primary estimate of $X$ and in the $P_X$ recovery, and use $\phi(X)$ in the $P_C,P_Y$ recoveries.
 This separates the evaluation points when $X=Y=0$, but makes them coincide at zero when $X=(1,1,1,1)$ and $Y=0$.
 
@@ -987,23 +1012,24 @@ By~\eqref{eq:xor} that error is added to both slots of the affected row.
 Thus $I_C=T_{P_C}=0$ on the left for both inputs, and all other left slots agree.
 Changing the left decoder alone cannot help.
 
-\newpage
 \subsection*{Scope of the finite checks}
 The accompanying Python program \texttt{verify.py} compares the printed tables with its graph templates, expands the graphs, and checks reachability, depths and budgets.
 It enumerates small binary examples of crossing, coupling, paired output wires and the shared mask.
-It also checks the field identities on all $8^6$ scalar inputs, the nonlinear collision above, selected finite binomial sums, the rational decay and covering comparisons, and the coefficients of the entropy identities.
+It checks the field identities on all $8^6$ scalar inputs, the resampling example over $\F_8$, the nonlinear collision above, the binary recovery ranks in Section~\ref{sec:deliveries}, selected binomial sums, the decay and covering comparisons, and coefficients of entropy identities.
 The examples isolate individual steps.
 The general decoding and independence arguments, the estimate for arbitrary couplings, the existence of matrices and translations at every length, and the conclusions about closed regions are proved analytically.
 
 \subsection*{Formalization}
-An accompanying Lean~4 formalization archive (\texttt{two-unicast-lean4-v111.tar.gz}) accompanies this release and proves all three numbered statements of the paper (Theorem~1, Lemma~1, and Lemma~2, including Table~1 and arbitrary nonlinear relay wiring) unconditionally, using only the standard Lean axioms (\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}). The exported environment (19{,}235 declarations across 1{,}196 distinct theorem names) passes \texttt{lake --wfail build}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, and \texttt{nanoda\_bin} with zero errors; see \texttt{LEAN\_BUNDLE/SCOPE.md} and \texttt{LEAN\_BUNDLE/README.md} for exact module mappings and reproduction commands.
+The Lean~4 archive proves Theorem~\ref{thm:gap} and Lemmas~\ref{lem:pair} and~\ref{lem:lift} for the network in Table~\ref{tab:graph}.
+The model permits separate nonlinear functions on outgoing relay edges. It lifts every coupling with the prescribed projection marginals to full messages.
+The formal converse obtains $n\le22\Delta$ before deducing~\eqref{eq:gap}.
+The sharper bounds~\eqref{eq:strong} and $2^{-n/24}$, the binary examples, the five-bit variant, the obstruction for short lists and the appendices are outside its scope.
 
-\section*{Acknowledgments}
-Qian Peng and Peiwei Wu conceived the research program, formulated the algorithmic framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
+\section*{Author contributions and use of AI}
+Qian Peng and Peiwei Wu conceived the research program, shaped the theoretical framework and proof strategy, reviewed and revised the manuscript and the Lean~4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean~4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{99}
-\small
-\setlength{\itemsep}{4pt plus 1pt minus 1pt}
+\setlength{\itemsep}{6pt plus 1pt minus 1pt}
 
 \bibitem{FF}
 L.~R. Ford, Jr. and D.~R. Fulkerson,
@@ -1021,6 +1047,12 @@ M.~Langberg and M.~Effros,
 \DOI{10.1109/TIT.2019.2949803}{``The edge-removal problem's connections to the zero-error and $\delta$-dependence problems in network coding,''}
 \emph{IEEE Trans. Inf. Theory}, vol.~66, no.~2, pp.~900--913, 2020.
 
+\bibitem{Undirected}
+M.~Langberg and M.~Effros,
+\DOI{10.1109/ISIT45174.2021.9518243}{``Edge removal in undirected networks,''}
+in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2021, pp.~1421--1426.
+\href{https://arxiv.org/abs/2005.10315}{arXiv:2005.10315}.
+
 \bibitem{Mergen}
 G.~Mergen,
 \href{https://www.gokhanmergen.com/agentic-information-theory/papers/network-coding-adder-relativization.html}{``An adder-relativization barrier for zero-error network coding and edge removal,''}
@@ -1031,7 +1063,7 @@ G.~Mergen,
 Q.~Peng and P.~Wu,
 ``Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal,''
 Zenodo preprint, 2026.
-\href{https://doi.org/10.5281/zenodo.25657358}{doi:10.5281/zenodo.25657358}.
+\href{https://doi.org/10.5281/zenodo.25705540}{doi:10.5281/zenodo.25705540}.
 
 \bibitem{KATW}
 S.~Kamath, V.~Anantharam, D.~Tse, and C.-C.~Wang,
@@ -1045,12 +1077,14 @@ M.~F.~Wong, M.~Effros, and M.~Langberg,
 in \emph{Proc. IEEE Int. Symp. Inf. Theory}, 2015, pp.~371--375.
 
 \bibitem{Two}
+anadim,
 \href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/network-coding/manuscript/PAPER-NETWORK-CODING.md}{``Undecidable thresholds for noiseless multiple unicast and uncomputable capacities in noisy networks,''}
-\emph{Information Theory} collection, anadim, Sec.~4, 2026.
+\emph{Information Theory} collection, Sec.~4, 2026.
 
 \bibitem{Positive}
+anadim,
 \href{https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/positive-results/proofs/11-network-coding-positive.md}{``Network coding: Exact regions, probabilities of joint success, and shallow decision tests,''}
-\emph{Information Theory} collection, anadim, Secs.~3.1 and~3.6, 2026.
+\emph{Information Theory} collection, Secs.~3.1 and~3.6, 2026.
 
 \bibitem{KR}
 T.~Kaced and A.~Romashchenko,

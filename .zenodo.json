@@ -2,7 +2,7 @@
   "title": "A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Acyclic Network",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "publication_date": "2026-12-26",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "<p>Two independent unicast pairs suffice to separate the closed zero-error and vanishing-average-error capacity regions of a noiseless directed acyclic network. In a network with 76 vertices and 160 edges, both sources can transmit 168 bits per use with vanishing joint average error. Every zero-error block code has sum rate at most 336 − 1/26 bits per use, even with arbitrary nonlinear relay functions. A single unicast pair has equal capacities by max-flow min-cut, so the number of pairs is minimal.</p>\n<p>The converse bounds the information delivered to the two sinks through a common word and lifts couplings of source projections to the full messages. A code over the field of eight elements recovers missing slopes using a binary syndrome. Adding one edge of any positive capacity restores the corner (168, 168) in the zero-error closure. Nine bits per sufficiently long block on that edge suffice.</p>\n<p>This release includes an end-to-end verified Lean 4 formalization archive (two-unicast-lean4-v111.tar.gz) covering all three numbered statements (Theorem 1, Lemma 1, and Lemma 2) unconditionally with standard axioms only (19,235 exported declarations verified by leanchecker and nanoda_bin).</p>",
+  "description": "<p>We construct a noiseless directed acyclic network with two independent unicast pairs in which each source can send 168 bits per use with vanishing joint average error, yet every zero-error code has sum rate at most 336 − 1/16. The network has 76 vertices and 160 edges, and the bound allows arbitrary nonlinear relays. A single pair cannot exhibit such a gap.</p>\n<p>The converse bounds the information two receivers can extract from a shared word. It then lifts couplings of source projections to full messages, so that the same decoding constraints control pairs created by conditional resampling. Adding a single edge of any positive capacity restores the corner (168, 168) in the closed zero-error region. Five bits per sufficiently long block on that edge suffice.</p>\n<p>Keeping the core words together in the entropy calculation and charging disjoint groups of ports improves the guaranteed sum-rate loss from 1/26 to 1/16. Padding one port in a binary code shows that the loss is at most 1/3. The revised argument also gives an error bound of 2<sup>−n/24</sup> and reduces the coordination budget from nine bits to five by letting the index select the syndrome matrix.</p>\n<p>For the network in Table 1, the Lean 4 archive proves Theorem 1 and Lemmas 1&ndash;2; the sharper 1/16 sum-rate deficit, the 1/24 error exponent, the five-bit coordination variant, and the finite examples lie outside its scope.</p>",
   "keywords": [
     "network coding",
     "two-unicast networks",

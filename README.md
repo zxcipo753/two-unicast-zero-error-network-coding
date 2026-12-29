@@ -3,66 +3,52 @@
 [Qian Peng](https://orcid.org/0009-0009-2486-2485) and [Peiwei Wu](https://orcid.org/0009-0008-3096-1669)  
 December 26, 2026 · Correspondence to [Qian Peng](mailto:qianpeng@student.unimelb.edu.au)
 
-[Paper](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [MIT license](LICENSE)
+[Paper](main.pdf) · [LaTeX source](main.tex) · [Verification program](verify.py) · [Citation](CITATION.cff) · [Software license](LICENSE)
 
-## Result
+[Published release](https://doi.org/10.5281/zenodo.25746754) · [All editions](https://doi.org/10.5281/zenodo.25660619) · [Repository](https://github.com/zxcipo753/two-unicast-zero-error-network-coding)
 
-Two independent unicast pairs are enough for the closed zero-error and vanishing-average-error capacity regions to differ. With one pair, max-flow min-cut gives the same capacity under both criteria. Each sink in the construction demands just its own source message, and every relay can use arbitrary nonlinear functions on its outgoing edges.
+## What two unicast pairs can do
 
-| Network | Error criterion | Guarantee |
+A single unicast pair has the same capacity under both error criteria by max-flow min-cut. For two pairs, the network in Table 1 separates the closed regions. The two independent sources have different destinations, and a relay may use a different nonlinear function on each outgoing edge.
+
+| On the 76-vertex graph | Theorem 1 | Sharper bounds in the text |
 | --- | --- | --- |
-| $G$ with 76 vertices and 160 edges | Vanishing joint average error | Both rates equal 168 bits per use and the block error is at most $2^{-n/27}$. |
-| $G$ | Zero error | Every block code satisfies $R_L+R_R\le 336-1/26$. |
-| $G$ with the single extra edge $a_V\to a_A$ of capacity $\eta>0$ | Zero error | Nine bits on the new edge suffice for both rates to reach $168n/(n+1)$ whenever $(n+1)\eta\ge9$. |
+| Joint average error at $(168,168)$ in $n$ uses | At most $2^{-n/27}$ | At most $2^{-n/24}$ in Section 6.3 |
+| Sum rate of any zero-error code | At most $336-1/26$ | At most $336-1/16$ in Section 5 |
+| Coordination on $a_V\to a_A$ for $168n$ bits per source in $n+1$ uses | Nine bits with a fixed matrix | Five bits with a choice of matrix in Section 7 |
 
-Theorem 1 proves the finite-length bound $\Delta=336n-\log_2(N_LN_R)\ge n/26$. It excludes a neighborhood of $(168,168)$ even after taking the zero-error closure. Removing the new edge causes a discontinuity in the zero-error sum capacity. The minimum of two refers to the number of pairs. The exact zero-error region of $G$ and the optimal coordination cost remain open.
+Applying the earlier binary codes with one padded port gives the zero-error rate pairs $(168-1/2,168)$ and $(168,168-1/3)$. Thus the loss in zero-error sum capacity lies between $1/16$ and $1/3$.
 
-The [earlier four-source paper](https://doi.org/10.5281/zenodo.25657358) determines both regions for a network with seven receivers. Here a single source can correlate its own ports and a single receiver can decode jointly across all its inputs. Lemma 1 bounds what two terminal wires must convey together. Lemma 2 lifts arbitrary couplings of two source projections to full messages, which makes the bound usable after resampling.
+The base graph has 160 edges. The coordination edge is the only addition. Its capacity can be any fixed $\eta>0$ since $(n+1)\eta$ eventually covers the indicated bit budget. Neither the optimum coordination cost on this edge nor the full zero-error region of the base graph is determined here.
 
-## Reading guide
+The [four-source paper](https://doi.org/10.5281/zenodo.25705540) gives both regions for a graph with seven sinks. It supplies the field construction and the two translation arguments. In the present graph a source can correlate its ports and a sink can use all its inputs jointly. Lemma 1 bounds the two outputs sharing a common word. Lemma 2 gives a bound for every coupling of the two source projections. This lets Section 5 control the ambiguous pairs created by resampling.
 
-- Table 1 and Figure 1 specify the graph and the pairing of the terminal wires. Sections 3–5 prove the converse.
-- Section 6 gives the code over the field of eight elements. Figure 2 in Section 7 traces the shift index to the encoders that read it.
-- Appendices A and B give a three-source comparison and an alternative finite-list argument. Appendix C illustrates two ways that decoding can fail.
+A [subsequent paper](https://doi.org/10.5281/zenodo.25670348) uses a different graph with 31 vertices and 67 edges to show that a single bit can suffice. That result does not determine the minimum on the graph studied here. The proof here is independent of the subsequent construction.
 
-## Reproduce the finite checks
+## Lean 4 companion
 
-Run from the directory containing both `verify.py` and `main.tex`. Python 3.8 or later and its standard library suffice.
+The [archive](two-unicast-lean4-v112.tar.gz) proves Theorem 1 and both lemmas for Table 1. The model permits arbitrary recoding on each outgoing relay edge. The converse obtains $n\le 22\Delta$ internally and deduces the stated $n\le 26\Delta$. The stronger bounds in the right column, the examples in Sections 4 and 6.2, the short-list obstruction in Section 7 and the appendices are outside the formal claims.
 
-```sh
-OMP_NUM_THREADS=1 python3 -I -B -W error verify.py
-```
+The archived proof sources, proof export and kernel transcripts are unchanged. The numbered statements and Table 1 agree byte for byte with the original TeX. The manuscript binding and finite checks refer to the files supplied here. See `LEAN_BUNDLE/SCOPE.md` and `LEAN_BUNDLE/verification.json` after unpacking for the precise correspondence and the provenance of the checks.
 
-The last line of a successful run is `PASS`. The program reads the three parts of Table 1 and selected constants in the LaTeX source. It checks the corresponding graph templates and numerical identities independently of the typesetting.
+## Reproduction
 
-| Check | Scope |
-| --- | --- |
-| Graph | Both graphs, source and sink budgets of 168, depths 9 and 10, parent reachability, four copies of $A$ and six of $W$. The extra edge is marked with its nine-bit block cost for the topology check. |
-| Binary projections | 661 normalized three-source choices and 1,262 admissible fibers. The two-source test counts 679,040 weighted cases, including 20,160 where crossing creates ambiguity. These are tests of local maps and fibers. |
-| Couplings and masks | 4,140 partitions, with 37 grid couplings for each of 279 eligible partitions. Separate finite tests exercise paired terminal wires and two auxiliary ports sharing a mask. |
-| Field code | All 262,144 scalar inputs, unordered-pair packing, interpolation, secondary recovery, bitwise masks, short shifts and a nonlinear recoding that produces a collision at the entire left sink. |
-| Inequalities | Integer coefficients of chain-rule identities, exact rational moment comparisons at selected lengths, the decay and covering constants, and the arithmetic of the rate and list bounds. |
-
-The all-code converse, conditional independence arguments, existence of suitable matrices and shifts at every block length, and passage to closed regions are analytic proofs in the paper. The finite tests do not enumerate arbitrary network codes.
-
-## Integrity and build
-
-Check the seven files in [the manifest](SHA256SUMS.txt) before rebuilding.
+Use Python 3.8 or later with its standard library. Run these commands in an empty directory containing the downloaded release files.
 
 ```sh
 shasum -a 256 -c SHA256SUMS.txt
+python3 -I -B -W error verify.py
+tar -xzf two-unicast-lean4-v112.tar.gz
+(cd LEAN_BUNDLE && shasum -a 256 -c SHA256SUMS)
+shasum -a 256 -c LEAN_BUNDLE/manuscript.sha256
+python3 -I -B LEAN_BUNDLE/supplementary/check_table.py main.tex
 ```
 
-The bibliography and both diagrams are included in `main.tex`. Build a separate copy with Tectonic.
+The Python program expands the printed graph, checks the budgets, depths and fan-out, and runs small tests of the shared word, masks, conditional resampling and marginal-preserving couplings. It tests the field identities on all $8^6$ scalar inputs, checks all seven recovery conditions for each binary code by matrix ranks, reproduces the nonlinear collision, and checks the arithmetic of the deficit, moment and covering bounds. The table check compares the printed rows to the recorded arcs of both graphs. Neither test enumerates all codes or checks the proof terms. The mathematical arguments for general block lengths are in the paper. Instructions for the archived proofs are in `LEAN_BUNDLE/README.md`.
+
+Both figures and the bibliography are in the source. Rebuild separately with Tectonic.
 
 ```sh
 mkdir -p build
 SOURCE_DATE_EPOCH=1798243200 tectonic --keep-logs --outdir build main.tex
 ```
-
-The result is `build/main.pdf`. A different engine or TeX bundle may produce different PDF bytes.
-
-
-## End-to-End Lean 4 Formalization (`v1.1.1`)
-
-The accompanying archive `two-unicast-lean4-v111.tar.gz` provides an end-to-end Lean 4 formalization covering all three numbered statements of the paper (`Theorem 1`, `Lemma 1`, and `Lemma 2`, including Table 1 and arbitrary nonlinear relay functions) unconditionally with standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), verified by `lake --wfail build`, `leanchecker`, `leanchecker-paranoid`, and `nanoda_bin` (`19,235` declarations, `1,196` distinct theorem names). See `LEAN_BUNDLE/SCOPE.md` and `LEAN_BUNDLE/README.md` inside the archive for details.
