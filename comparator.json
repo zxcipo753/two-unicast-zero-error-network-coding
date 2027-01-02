@@ -1,0 +1,13 @@
+{
+  "challenge_module": "TwoUnicastChallenge",
+  "solution_module": "TwoUnicastSolution",
+  "theorem_names": [
+    "TwoUnicast.theorem1",
+    "TwoUnicast.Net.lemma1",
+    "TwoUnicast.Net.lemma2",
+    "TwoUnicast.SpecDefs.mem_vertices",
+    "TwoUnicast.Law.uniform_pos",
+    "TwoUnicast.Law.uniform_total"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

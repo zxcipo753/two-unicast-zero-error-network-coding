@@ -1,0 +1,205 @@
+version: v0.4
+
+project:
+  name: "A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Network"
+  description: >-
+    Two unicast pairs separate the closed zero-error and vanishing-average-error
+    regions of a noiseless directed acyclic network with 76 vertices and 160 edges.
+    Theorem 1 allows arbitrary deterministic local functions, including nonlinear
+    maps. At each positive block length n, two separate senders can each transmit
+    168 bits per use with joint average error at most 2^(−n/27) under independent
+    uniform messages. Every exact length-n code loses at least n/26 bits
+    from the joint budget of 336n bits, so its sum rate is at most
+    336 − 1/26 bits per use. Adding the edge from the V encoder to the A encoder
+    at any positive capacity η restores (168,168) in the zero-error closure.
+    Nine bits on this edge suffice to send 168n bits per source in n+1 uses
+    when (n+1)η ≥ 9. For every exact deterministic base code, Lemma 1 bounds
+    the conditional entropy of each of nine target ports with and without
+    its private counterpart. Lemma 2 bounds the conditional entropies of
+    (C,X) and Y given (A,B) for every coupling preserving the two projection
+    marginals. Three supporting theorems check vertex coverage and the
+    positivity and normalization of uniform weights. The three-source appendix,
+    list-multiplicity arguments, finite examples and later 31-vertex construction
+    are outside this comparison.
+  authors:
+    - name: Qian Peng
+      orcid: "0009-0009-2486-2485"
+    - name: Peiwei Wu
+  responsible_maintainers:
+    - Qian Peng
+  license: MIT
+
+classification:
+  arxiv: [cs.IT, math.IT]
+  msc2020: [94A24, 94A17, 94A40, 05C20]
+
+sources:
+  - type: paper
+    id: "doi:10.5281/zenodo.25694248"
+    title: "A Zero-Error Gap for Two Unicast Pairs in a Noiseless Directed Acyclic Network"
+    authors: [Qian Peng, Peiwei Wu]
+    location: "Zenodo preprint v1.1.1, 26 December 2026, Theorem 1, Table 1, Lemmas 1 and 2"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The concept DOI is 10.5281/zenodo.25660619. The archive cites v1.0.0
+      (10.5281/zenodo.25660620). The v1.1.1 TeX adds a formalization note
+      and revises the acknowledgments. The three numbered statements and
+      Table 1 agree across these texts. The three supporting proofs are local.
+      Appendices A–C are outside the six targets. The README gives both digests.
+  - type: paper
+    id: "doi:10.5281/zenodo.25657358"
+    title: "Zero-Error Capacity in Directed Network Coding: Separation from Vanishing Error and Discontinuity under Edge Removal"
+    authors: [Qian Peng, Peiwei Wu]
+    location: "Zenodo preprint, 2026, Theorem 1 and Corollary 4, cited as PW in §1.1"
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      The two-unicast construction adapts the five internal words, field
+      code and fixed-matrix translations of the four-source construction.
+      Here two ports owned by one sender may be dependent and each sink
+      may use all nine inputs. The Lean proofs construct the code and prove
+      the new converse directly. They assume no four-source region formula.
+  - type: paper
+    id: "doi:10.1109/TIT.2013.2274614"
+    title: "Conditional Information Inequalities for Entropic and Almost Entropic Points"
+    authors: [T. Kaced, A. Romashchenko]
+    location: "IEEE Transactions on Information Theory 59 (2013), 7149–7167, Theorem 1 (I3) and Theorem 5"
+    relationship: adapts
+    note: >-
+      The resampling method and line–parabola construction enter through
+      the four-source work. The present proof constructs finite conditional
+      copies and bounds the ambiguity after crossing. It does not invoke
+      (I3) for approximate constraints or formalize Theorem 5.
+  - type: other
+    id: "https://github.com/anadim/information-theory/blob/afdd40a1ec3bff310383716546e023a02926839b/multi-user-channels/network-coding/manuscript/PAPER-NETWORK-CODING.md"
+    title: "Undecidable thresholds for noiseless multiple unicast and uncomputable capacities in noisy networks"
+    location: "Information Theory collection, anadim, §4, Theorem 5 and equation (10), cited as Two in §1.1"
+    relationship: adapts
+    note: >-
+      The paired outputs in Table 1 use a variant of the common-word
+      construction with complementary side inputs. This relationship concerns
+      the construction alone. Lemma 1 uses a single opposite port in its first
+      bound and removes it in the second. No index-coding threshold or prior
+      inequality is a premise.
+  - type: paper
+    id: "doi:10.1109/ALLERTON.2011.6120342"
+    title: "Network Coding: Is Zero Error Always Possible?"
+    authors: [M. Langberg, M. Effros]
+    location: "49th Allerton Conference (2011), 1478–1485, Theorems 1 and 2"
+    relationship: background
+    note: >-
+      Equality results for colocated sources and index coding give context
+      for the separation with distinct sources and distinct sinks here.
+  - type: paper
+    id: "doi:10.1109/TIT.2019.2949803"
+    title: "The Edge-Removal Problem's Connections to the Zero-Error and δ-Dependence Problems in Network Coding"
+    authors: [M. Langberg, M. Effros]
+    location: "IEEE Transactions on Information Theory 66 (2020), 900–913"
+    relationship: background
+    note: >-
+      This is context for the link between error criteria and edge removal.
+      Theorem 1 supplies its own network and a finite coordination bound.
+  - type: paper
+    id: "doi:10.1109/TIT.2016.2628797"
+    title: "The Two-Unicast Problem"
+    authors: [S. Kamath, V. Anantharam, D. Tse, C.-C. Wang]
+    location: "IEEE Transactions on Information Theory 64 (2018), 3865–3882. See arXiv:1506.01105, Theorem 6, Table II and Remark 5."
+    relationship: background
+    note: >-
+      Reducing exact zero-error feasibility to two demands leaves a question
+      about limits of nonlinear codes. Here the sum-rate bound holds at every
+      positive length and survives closure.
+  - type: paper
+    id: "doi:10.5281/zenodo.25670348"
+    title: "Unbounded Zero-Error Losses in Multiple Unicast and the Value of One Bit"
+    authors: [Qian Peng, Peiwei Wu]
+    location: "Zenodo v1.1.0, 27 December 2026, README table under One bit over an entire block"
+    relationship: background
+    note: >-
+      This later work (concept DOI 10.5281/zenodo.25668768) gives a distinct
+      two-pair network with 31 vertices, 67 edges and a one-bit helper.
+      It is cited to distinguish the constructions and contributes no premise.
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.25661527"
+    relationship: builds-on
+    note: >-
+      The archive README identifies the earlier Lean development in this
+      deposit. Its successor provides a direct statement of Theorem 1 and
+      separate proofs of both full lemmas.
+  - id: "doi:10.5281/zenodo.25694248"
+    relationship: builds-on
+    note: >-
+      The v1.1.1 companion supplies 23 modules under TwoUnicast and the
+      root module. Fourteen submodules are byte-identical. Changes in the
+      other nine and the root concern finite graph checks, naming the
+      vertex and uniform law proofs, explicit real numeral casts and
+      corresponding proof steps. The three numbered claims are unchanged.
+
+scope:
+  compared:
+    - TwoUnicast.theorem1
+    - TwoUnicast.Net.lemma1
+    - TwoUnicast.Net.lemma2
+    - TwoUnicast.SpecDefs.mem_vertices
+    - TwoUnicast.Law.uniform_pos
+    - TwoUnicast.Law.uniform_total
+  model: >-
+    The three numbered results concern deterministic local block codes.
+    The independent uniform messages have finite nonempty alphabets.
+    Each sink uses its own incoming tuple. Joint error is the fraction of
+    pairs where either sink fails. Theorem 1 uses positive lengths for the
+    rate assertions. Both lemmas cover every natural length, including zero,
+    for every exact base code.
+    The coupling in Lemma 2 has arbitrary positive weights on finite
+    support and only the two specified projection marginals.
+  alignment: >-
+    The last three declarations certify that the vertex list is exhaustive
+    and that the uniform atom weights are positive and sum to one.
+    Table 1 expands into separate relay edges. Equality partitions encode
+    functional dependence, and the zero-capacity helper is constant.
+    The extra arc's integer field is a placeholder for a real capacity.
+    The formal construction chooses a successful translation without
+    requiring the least index. The converse derives n ≤ 22Δ internally
+    and states the paper's n ≤ 26Δ bound. The README gives the full mapping.
+  library_only: >-
+    The library separately proves tape fixing for input-independent tapes
+    with fixed message cardinalities, one-pair equality on finite acyclic
+    networks, depth and individual cut bounds, and a zero-error sum-capacity jump.
+  permitted_axioms: [propext, Quot.sound, Classical.choice]
+
+known_gaps:
+  - The selected block-code statements quantify over deterministic local maps. Randomized encoders and the separate tape-fixing results are outside the comparison.
+  - The three-source appendix, alternative list-multiplicity arguments, finite examples and accompanying Python checks are excluded.
+  - The later 31-vertex refinement (version DOI 10.5281/zenodo.25670348, concept DOI 10.5281/zenodo.25668768) and its one-bit helper are excluded.
+  - The full base zero-error region, smallest separating network and minimum coordination cost for this graph remain undetermined here.
+  - Novelty and priority have not been assessed.
+
+automation:
+  methods:
+    - method: manual
+      tool_setup: >-
+        Qian Peng and Peiwei Wu developed the research framework and proof
+        strategy and reviewed and revised the manuscript and formalization scope.
+    - method: agent
+      tool_setup: >-
+        Antigravity and Codex assisted with proof exploration, Lean 4
+        formalization, verification scripts and drafting. Codex prepared
+        the comparison files, revised the finite graph proofs and reviewed
+        the declarations, wiring, proof changes and metadata statically.
+review:
+  status: agent-reviewed
+  reviewers: [Codex]
+  notes: >-
+    The authors reviewed the manuscript and formalization scope. Codex
+    checked all six declarations and Table 1 against the deposited sources.
+    The supplied Git bundle identifies c77f877e15fc3726a4c660b0663a086aca2b4e46
+    as the proof revision. The project reports a Colab pass of lake comparator
+    --paranoid for that snapshot. The log records exit code zero. Lean
+    paranoid, lean4lean (17,658 declarations), nanoda,
+    con-leche and con-ron (17,661 each with --verified), and Lean default
+    accepted the solution. The sandbox was disabled. The transcript warns of
+    a Mathlib URL change and contains neither the commit SHA nor the command line.
+    No independent human review, protected Palomar verification or registration
+    is claimed.
